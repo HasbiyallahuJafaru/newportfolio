@@ -270,6 +270,87 @@ export const servicePages: ServicePage[] = [
     serviceType: "Web Design",
     areaServed: ["Kaduna", "Kaduna State", "Zaria", "Kafanchan", "Abuja", "Northern Nigeria", "Nigeria"],
   },
+
+  {
+    slug: "hotel-website-design-nigeria",
+    metaTitle: "Hotel Website Design in Nigeria",
+    linkLabel: "Hotel Website Design in Nigeria",
+    metaDescription:
+      "Hotel websites for Nigerian hotels and guesthouses. Guests see your rooms and rates, send a request, and your staff get it on Telegram. From $500.",
+    eyebrow: "Hotel Website Design · Nigeria",
+    h1: { lineOne: "Hotel websites that bring", lineTwo: "guests straight to you." },
+    intro:
+      "A guest looking for a room tonight wants to know the price, whether there is light, and how to book. If your hotel's website answers that, they can ask you for the room directly. I built the website for Bliss Urban Hotels in Kaduna, and I can build one for yours.",
+    priceFrom: "$500",
+    priceNote:
+      "Most hotel websites that take requests land between $500 and $1,500. A full booking system with live availability and online payment starts from $3,500.",
+    capabilities: [
+      {
+        title: "Rooms and rates up front",
+        body: "Each room type gets its photos, its price and a list of what comes with it. Guests can compare rooms without calling the front desk to ask.",
+      },
+      {
+        title: "Requests sent to your staff",
+        body: "A guest fills in a short form and the request lands in your staff Telegram group. Your front desk checks the room is free and replies to confirm.",
+      },
+      {
+        title: "Room for the rest of the hotel",
+        body: "If you have a restaurant, a lounge, laundry or car hire, they go on the site too. Each kind of request can go to its own Telegram thread, so the kitchen sees only the kitchen's orders.",
+      },
+      {
+        title: "The answers guests call for",
+        body: "Power, parking, Wi-Fi, kitchen hours and how to find you, all easy to spot. These are the things people check before they choose a hotel here.",
+      },
+      {
+        title: "Made for phones on mobile data",
+        body: "Guests often book on a phone, sometimes from the road. I keep the pages light and the buttons easy to tap, so the site still works on a weak connection.",
+      },
+      {
+        title: "Prices you change yourself",
+        body: "Update a room rate, a dish or a photo from your browser and it shows on the site. You don't have to call me when the price of diesel moves your rates.",
+      },
+    ],
+    proof: {
+      project: "Bliss Urban Hotels",
+      image: "/images/work-blissurbanhotels.jpg",
+      imageAlt:
+        "Bliss Urban Hotels and Suites website in Barnawa, Kaduna, showing rooms and rates, designed by Hasbiyallahu Jafaru",
+      body: "Bliss Urban is a business hotel in Barnawa, Kaduna. Guests can request a room, order from the restaurant or lounge, send out laundry and book a car, all from the same site. Each request goes to the right thread in the staff Telegram group, and a person confirms it. The hotel can change its own rooms, menus and prices.",
+      href: "https://blissurbanhotels.com",
+    },
+    useCases: [
+      "Hotels that only take bookings by phone or WhatsApp",
+      "Guesthouses and lodges with no website yet",
+      "Short-let apartments that want direct bookings",
+      "Hotels with a restaurant, lounge or event hall to fill",
+      "Hotels paying commission on every online booking",
+      "Hotels whose website still shows last year's prices",
+    ],
+    faq: [
+      {
+        q: "How much does a hotel website cost in Nigeria?",
+        a: "Mine start from $500, and most that take requests land between $500 and $1,500. The price depends on how many pages you need and how many services you want guests to order from. If you want live availability and online payment, that is a booking system and it starts from $3,500. You get a fixed quote before work starts.",
+      },
+      {
+        q: "Can guests book and pay online?",
+        a: "Yes, if you want that. Some hotels do better with requests, where the front desk checks the room and confirms. That works well when room availability is still kept in a book. If you want guests to pay on the site, I can build it with Paystack, but your staff will need to keep the room calendar up to date.",
+      },
+      {
+        q: "Do my staff need training?",
+        a: "Very little. Requests arrive as Telegram messages, so if your staff can read a chat they can handle them. I show whoever manages the hotel how to change prices, rooms and photos.",
+      },
+      {
+        q: "Can I keep my listing on Booking.com or Hotels.ng?",
+        a: "Yes, and you should if it brings you guests. Your own website gives people who already know your name a way to come to you directly.",
+      },
+      {
+        q: "Do you only work with hotels in Kaduna?",
+        a: "No. I am based in Kaduna and can meet you here, but I can build for a hotel anywhere in Nigeria. You send me the photos, room list and prices, and we talk on WhatsApp.",
+      },
+    ],
+    serviceType: "Hotel Website Design",
+    areaServed: ["Nigeria", "Kaduna", "Abuja", "Kano", "Lagos"],
+  },
 ];
 
 export function getServicePage(slug: string) {
