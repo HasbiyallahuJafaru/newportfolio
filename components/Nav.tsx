@@ -84,40 +84,38 @@ export function Nav() {
       animate={hidden ? "hidden" : "visible"}
       transition={{ duration: 0.4, ease: EASE }}
       className={[
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
-        solid
-          ? "border-b border-line bg-ink/80 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent",
+        "site-nav fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        solid || open
+          ? "bg-white shadow-[0_1px_0_#cfdfe9]"
+          : "nav-clear bg-transparent",
       ].join(" ")}
     >
-      <nav className="mx-auto flex h-16 max-w-content items-center justify-between px-6 md:h-20 md:px-10">
+      <nav className="mx-auto flex h-16 max-w-wide items-center justify-between px-6 md:h-20 md:px-10">
         {/* Wordmark */}
         <Link
           href={isHome ? "#top" : "/"}
-          className="group flex items-center gap-2.5 text-paper"
+          className="group flex items-center gap-2.5"
         >
-          <span className="inline-block h-2.5 w-2.5 bg-signal transition-transform duration-300 group-hover:scale-125" />
-          <span className="display display-sm text-sm">
+          <span className="inline-block h-3 w-3 bg-signal transition-transform duration-500 group-hover:rotate-90" />
+          <span className="display text-xl">
             {profile.shortName}
           </span>
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-7 lg:flex">
           {nav.map((item) => (
             <li key={item.href}>
               <Link
                 href={sectionHref(item.href)}
                 scroll={true}
                 aria-current={active === item.href.slice(1) ? "true" : undefined}
-                className={`group/link relative block py-1 text-[12px] font-medium uppercase tracking-[0.12em] transition-colors duration-200 hover:text-paper focus-visible:text-paper focus-visible:outline-none ${
-                  active === item.href.slice(1) ? "text-paper" : "text-muted"
-                }`}
+                className="group/link relative block py-3 text-base font-medium"
               >
                 {item.label}
                 <span
                   aria-hidden
-                  className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-signal transition-transform duration-300 ease-out group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100 ${
+                  className={`absolute bottom-2 left-0 h-0.5 w-full origin-left bg-signal transition-transform duration-300 ease-out group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100 ${
                     active === item.href.slice(1) ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -132,11 +130,9 @@ export function Nav() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group hidden rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper/60 sm:block"
+            className="btn btn-red hidden !min-h-[44px] sm:inline-flex"
           >
-            <span className="block rounded-full bg-signal-deep px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-paper transition-colors duration-300 group-hover:bg-signal">
-              Start a project
-            </span>
+            Start a project
           </a>
 
           <button
@@ -144,16 +140,16 @@ export function Nav() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="-mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[5px] md:hidden"
+            className="-mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[5px] lg:hidden"
           >
             <span
-              className={`block h-px w-5 bg-paper transition-transform duration-300 ${
-                open ? "translate-y-[3px] rotate-45" : ""
+              className={`block h-0.5 w-6 bg-current transition-transform duration-300 ${
+                open ? "translate-y-[3.5px] rotate-45" : ""
               }`}
             />
             <span
-              className={`block h-px w-5 bg-paper transition-transform duration-300 ${
-                open ? "-translate-y-[3px] -rotate-45" : ""
+              className={`block h-0.5 w-6 bg-current transition-transform duration-300 ${
+                open ? "-translate-y-[3.5px] -rotate-45" : ""
               }`}
             />
           </button>
@@ -168,7 +164,7 @@ export function Nav() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className="overflow-hidden border-t border-line bg-ink/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden bg-white lg:hidden"
           >
             <motion.ul
               initial="hidden"
@@ -192,14 +188,12 @@ export function Nav() {
                     scroll={true}
                     onClick={() => setOpen(false)}
                     aria-current={active === item.href.slice(1) ? "true" : undefined}
-                    className={`flex items-center gap-3 py-3 text-lg font-light transition-colors hover:text-paper ${
-                      active === item.href.slice(1) ? "text-paper" : "text-muted"
-                    }`}
+                    className="display flex items-center gap-3 py-2.5 text-3xl"
                   >
                     <span
                       aria-hidden
-                      className={`h-px bg-signal transition-all duration-300 ${
-                        active === item.href.slice(1) ? "w-6" : "w-0"
+                      className={`bg-signal ${
+                        active === item.href.slice(1) ? "h-3 w-3" : "hidden"
                       }`}
                     />
                     {item.label}
@@ -218,7 +212,7 @@ export function Nav() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
-                  className="inline-block rounded-full bg-signal-deep px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-paper"
+                  className="btn btn-red"
                 >
                   Start a project
                 </a>

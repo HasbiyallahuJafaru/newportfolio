@@ -5,43 +5,26 @@ import "./globals.css";
 import { profile } from "@/lib/content";
 import { SmoothScroll } from "@/components/SmoothScroll";
 
-// Self-hosted DM Sans — no build-time network dependency.
+// Archivo variable (wght 100-900, wdth 62-125) in a single 90KB file. It is
+// the only family on the site: set wide it is the signwriting, at normal
+// width it is the text. Vendored so the build never depends on a font CDN.
+// The light voice of the corner panels in the town.
 const dmSans = localFont({
-  src: [
-    { path: "./fonts/DMSans-Light.ttf", weight: "300", style: "normal" },
-    { path: "./fonts/DMSans-Regular.ttf", weight: "400", style: "normal" },
-    { path: "./fonts/DMSans-Medium.ttf", weight: "500", style: "normal" },
-    { path: "./fonts/DMSans-SemiBold.ttf", weight: "600", style: "normal" },
-    { path: "./fonts/DMSans-Bold.ttf", weight: "700", style: "normal" },
-  ],
-  variable: "--font-dm-sans",
+  src: "./fonts/DMSans-Regular.woff2",
+  variable: "--font-dm",
+  weight: "400",
   display: "swap",
 });
 
-// Archivo variable (wght 100-900, wdth 62-125) in a single 90KB file. The
-// display face is condensed and heavy enough to work as structure rather than
-// decoration; vendored for the same reason DM Sans is, so the build never
-// depends on a font CDN.
 const archivo = localFont({
   src: "./fonts/Archivo-Variable.woff2",
-  variable: "--font-display",
+  variable: "--font-archivo",
   weight: "100 900",
   // The width axis has to be declared on the @font-face or the browser treats
   // the face as normal width and font-stretch does nothing.
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   display: "swap",
-  fallback: ["DM Sans", "system-ui", "sans-serif"],
-});
-
-// Great Vibes (SIL OFL, licence in app/fonts/GreatVibes-OFL.txt). One weight,
-// no axes. It carries the hero line only: a connected script cannot set
-// section headings, indices or prices and stay readable.
-const greatVibes = localFont({
-  src: "./fonts/GreatVibes-Regular.ttf",
-  variable: "--font-script",
-  weight: "400",
-  display: "swap",
-  fallback: ["Georgia", "serif"],
+  fallback: ["system-ui", "sans-serif"],
 });
 
 // Title and description lead with the phrase people type when they are
@@ -110,7 +93,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#dcebf4",
   width: "device-width",
   initialScale: 1,
 };
@@ -121,12 +104,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${archivo.variable} ${greatVibes.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${dmSans.variable}`}>
       <body>
         {/* Skip link — first focusable element for keyboard users */}
         <a
           href="#top"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-signal-deep focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-paper focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-signal-deep focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:outline-none"
         >
           Skip to content
         </a>

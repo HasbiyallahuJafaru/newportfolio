@@ -16,7 +16,8 @@ type RevealProps = {
 };
 
 /**
- * Fades + lifts a block into view once, when ~20% is visible.
+ * Lifts a block into place once as it arrives. It never touches opacity: the
+ * copy has to be readable whether or not the animation runs.
  * Honours prefers-reduced-motion (renders static).
  */
 export function Reveal({
@@ -31,9 +32,8 @@ export function Reveal({
   const MotionTag = motion[as];
 
   const variants: Variants = {
-    hidden: { opacity: 0, y: reduce ? 0 : y },
+    hidden: { y: reduce ? 0 : y },
     show: {
-      opacity: 1,
       y: 0,
       transition: {
         duration: 0.7,
@@ -100,10 +100,9 @@ export function RevealItem({
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: reduce ? 0 : y },
+        hidden: { y: reduce ? 0 : y },
         show: {
-          opacity: 1,
-          y: 0,
+              y: 0,
           transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
         },
       }}

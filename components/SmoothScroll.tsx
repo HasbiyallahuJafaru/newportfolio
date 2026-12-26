@@ -2,7 +2,20 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { scrollState, subscribe } from "@/lib/ticker";
+import { subscribe } from "@/lib/ticker";
+
+/** Glide to a page offset from code. Falls back to the browser's own scroll
+ *  when Lenis isn't running (reduced motion). */
+export function scrollToY(y: number) {
+  const e = new CustomEvent("site:scroll", { detail: y, cancelable: true });
+  if (window.dispatchEvent(e)) window.scrollTo({ top: y });
+}
+
+/** Hold the page still while something full-screen is open. */
+export function lockScroll(on: boolean) {
+  window.dispatchEvent(new CustomEvent("site:lock", { detail: on }));
+  document.documentElement.style.overflow = on ? "hidden" : "";
+}
 
 // Inertial scrolling for wheel and trackpad. Touch keeps native scrolling:
 // phones already have momentum, and hijacking it makes the page feel wrong.
@@ -21,7 +34,6 @@ export function SmoothScroll() {
 
     const off = subscribe((time) => {
       lenis.raf(time);
-      scrollState.velocity = lenis.velocity;
     }, 0);
 
     // Same-page anchors go through Lenis so they glide instead of jump. This
@@ -37,16 +49,24 @@ export function SmoothScroll() {
       const target = hash === "#top" ? 0 : document.querySelector<HTMLElement>(hash);
       if (target === null) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: target === 0 ? 0 : -72, duration: 1.4 });
+      lenis.scrollTo(target, { offset: target === 0 ? 0 : 0, duration: 1.4 });
       history.replaceState(null, "", hash);
     };
     document.addEventListener("click", onClick, true);
+    const onScrollTo = (e: Event) => {
+      e.preventDefault();
+      lenis.scrollTo((e as CustomEvent<number>).detail, { duration: 1.6 });
+    };
+    window.addEventListener("site:scroll", onScrollTo);
+    const onLock = (e: Event) => ((e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start());
+    window.addEventListener("site:lock", onLock);
 
     return () => {
       document.removeEventListener("click", onClick, true);
+      window.removeEventListener("site:scroll", onScrollTo);
+      window.removeEventListener("site:lock", onLock);
       off();
       lenis.destroy();
-      scrollState.velocity = 0;
     };
   }, []);
 

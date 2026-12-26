@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { Grain } from "@/components/Grain";
 import { Reveal } from "@/components/Reveal";
 import { ArrowIcon, CheckIcon } from "@/components/icons";
 import { profile, whatsappUrl } from "@/lib/content";
@@ -117,20 +116,19 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Grain />
+      
       <Nav />
 
       <main id="top" className="relative z-[2]">
         <section className="relative overflow-hidden px-6 pb-16 pt-32 md:px-10 md:pb-24 md:pt-44">
-          <div aria-hidden className="dot-grid pointer-events-none absolute inset-0 opacity-40" />
-          <div className="relative mx-auto max-w-content">
-            <p className="text-sm font-light text-faint">
-              Updated November 2026 · by {profile.name}, website designer in Kaduna
+          <div className="relative mx-auto max-w-wide">
+            <p className="text-sm font-normal text-faint">
+              Updated November 2026, by {profile.name}, website designer in Kaduna
             </p>
-            <h1 className="script mt-6 max-w-4xl text-[clamp(2.4rem,7vw,5.4rem)] text-paper">
+            <h1 className="display mt-6 max-w-4xl text-[clamp(2.4rem,7vw,5.4rem)] text-ink">
               How much does a website cost in Nigeria?
             </h1>
-            <p className="mt-8 max-w-2xl text-lg font-light leading-relaxed text-muted md:text-xl">
+            <p className="mt-8 max-w-2xl text-lg font-normal leading-relaxed text-muted md:text-xl">
               A proper business website in Nigeria costs between $500 and $1,500. Telegram sales bots
               start at $1,200 and booking systems at $3,500. Below is what each covers, what moves the
               price up or down, and the questions to ask any designer before you pay.
@@ -139,18 +137,18 @@ export default function Page() {
         </section>
 
         <section className="border-t border-line bg-deep px-6 py-20 md:px-10 md:py-28">
-          <div className="mx-auto max-w-content">
-            <h2 className="text-2xl font-light tracking-tight text-paper md:text-4xl">Price ranges, by what you need</h2>
+          <div className="mx-auto max-w-wide">
+            <h2 className="text-2xl display text-ink md:text-5xl">Price ranges, by what you need</h2>
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {tiers.map((tier, i) => (
                 <Reveal key={tier.name} delay={i * 0.06}>
                   <article className="flex h-full flex-col border border-line-hi bg-surface p-8">
-                    <h3 className="text-lg font-medium text-paper">{tier.name}</h3>
+                    <h3 className="text-lg font-medium text-ink">{tier.name}</h3>
                     <p className="display mt-5 text-3xl text-signal-hi md:text-4xl">{tier.price}</p>
-                    <p className="mt-5 flex-1 text-[15px] font-light leading-relaxed text-muted">{tier.body}</p>
+                    <p className="mt-5 flex-1 text-base font-normal leading-relaxed text-muted">{tier.body}</p>
                     <Link
                       href={tier.href}
-                      className="group mt-8 inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-paper hover:text-signal-hi"
+                      className="group mt-8 inline-flex items-center gap-2 text-base font-semibold text-ink hover:text-signal-hi"
                     >
                       {tier.linkLabel}
                       <ArrowIcon className="h-3.5 w-3.5 text-signal transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -159,20 +157,20 @@ export default function Page() {
                 </Reveal>
               ))}
             </div>
-            <p className="mt-6 text-[13px] font-light text-faint">
+            <p className="mt-6 text-[13px] font-normal text-faint">
               Prices are in US dollars and fixed before work starts. The final quote depends on scope, features and timeline.
             </p>
           </div>
         </section>
 
         <section className="px-6 py-20 md:px-10 md:py-28">
-          <div className="mx-auto max-w-content">
-            <h2 className="text-2xl font-light tracking-tight text-paper md:text-4xl">What changes the price</h2>
+          <div className="mx-auto max-w-wide">
+            <h2 className="text-2xl display text-ink md:text-5xl">What changes the price</h2>
             <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
               {drivers.map((d) => (
                 <div key={d.title} className="border-t border-line-hi pt-6">
-                  <h3 className="text-lg font-medium text-paper">{d.title}</h3>
-                  <p className="mt-3 max-w-[52ch] text-[15px] font-light leading-relaxed text-muted">{d.body}</p>
+                  <h3 className="text-lg font-medium text-ink">{d.title}</h3>
+                  <p className="mt-3 max-w-[52ch] text-base font-normal leading-relaxed text-muted">{d.body}</p>
                 </div>
               ))}
             </div>
@@ -180,15 +178,15 @@ export default function Page() {
         </section>
 
         <section className="border-t border-line bg-deep px-6 py-20 md:px-10 md:py-28">
-          <div className="mx-auto grid max-w-content gap-14 md:grid-cols-2 md:gap-16">
+          <div className="mx-auto grid max-w-wide gap-14 md:grid-cols-2 md:gap-16">
             <div>
-              <h2 className="text-2xl font-light tracking-tight text-paper md:text-3xl">Costs after launch</h2>
-              <p className="mt-5 max-w-md text-[15px] font-light leading-relaxed text-muted">
+              <h2 className="text-2xl display text-ink md:text-4xl">Costs after launch</h2>
+              <p className="mt-5 max-w-md text-base font-normal leading-relaxed text-muted">
                 The build is a one-off. A few small things renew every year, and you should know about them before you start.
               </p>
               <ul className="mt-8 flex flex-col gap-4">
                 {running.map((r) => (
-                  <li key={r} className="flex gap-3 text-[15px] font-light leading-relaxed text-paper/90">
+                  <li key={r} className="flex gap-3 text-base font-normal leading-relaxed text-ink/90">
                     <span aria-hidden className="mt-[0.6em] h-0.5 w-3 shrink-0 bg-signal" />
                     {r}
                   </li>
@@ -196,14 +194,14 @@ export default function Page() {
               </ul>
             </div>
             <div>
-              <h2 className="text-2xl font-light tracking-tight text-paper md:text-3xl">Ask any designer before you pay</h2>
-              <p className="mt-5 max-w-md text-[15px] font-light leading-relaxed text-muted">
+              <h2 className="text-2xl display text-ink md:text-4xl">Ask any designer before you pay</h2>
+              <p className="mt-5 max-w-md text-base font-normal leading-relaxed text-muted">
                 Use these whoever you hire. A good designer answers all of them without hesitating.
               </p>
               <ul className="mt-8 flex flex-col gap-4">
                 {questions.map((q) => (
-                  <li key={q} className="flex items-start gap-3 text-[15px] font-light leading-relaxed text-paper/90">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-signal-deep/30 text-signal-hi ring-1 ring-signal/40">
+                  <li key={q} className="flex items-start gap-3 text-base font-normal leading-relaxed text-ink/90">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-page text-signal-hi">
                       <CheckIcon className="h-3 w-3" />
                     </span>
                     {q}
@@ -216,15 +214,15 @@ export default function Page() {
 
         <section className="px-6 py-24 text-center md:px-10 md:py-32">
           <div className="mx-auto max-w-2xl">
-            <h2 className="script text-[clamp(2.2rem,5.6vw,4rem)] text-paper">Get a fixed quote for yours.</h2>
-            <p className="mt-6 text-base font-light leading-relaxed text-muted md:text-lg">
+            <h2 className="display text-[clamp(2.2rem,5.6vw,4rem)] text-ink">Get a fixed quote for yours.</h2>
+            <p className="mt-6 text-base font-normal leading-relaxed text-muted md:text-lg">
               Send a short description of your business and what you want the site to do. I reply with a fixed price, usually within a few hours.
             </p>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-10 inline-flex items-center gap-3 rounded-full bg-signal-deep px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-paper transition-colors duration-300 hover:bg-signal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-hi focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+              className="mt-10 inline-flex items-center gap-3 rounded-full bg-signal-deep px-8 py-4 text-base font-semibold text-white transition-colors duration-300 hover:bg-signal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-hi focus-visible:ring-offset-2 focus-visible:ring-offset-page"
             >
               Start a project
               <ArrowIcon className="h-4 w-4" />

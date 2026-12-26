@@ -2,90 +2,67 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { whatsappUrl, profile } from "@/lib/content";
 import type { ServicePage as ServicePageData } from "@/lib/servicePages";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
-import { Grain } from "./Grain";
-import { SectionLabel } from "./SectionLabel";
 import { Reveal, RevealGroup, RevealItem } from "./Reveal";
 import { ArrowIcon } from "./icons";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+// The same Cycles renders the homepage uses for each service.
+const renders: Record<string, string> = {
+  "web-design-kaduna": "/town/service-web.webp",
+  "booking-system-development": "/town/service-booking.webp",
+  "telegram-bot-development": "/town/service-bot.webp",
+};
 
 export function ServicePage({ page }: { page: ServicePageData }) {
   return (
     <>
-      <Grain />
+      
       <Nav />
 
       <main id="top" className="relative z-[2]">
         {/* ── Hero ───────────────────────────────────────────── */}
-        <section className="relative overflow-hidden px-6 pb-20 pt-32 md:px-10 md:pb-28 md:pt-44">
-          <div className="relative mx-auto max-w-content">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease }}
-            >
-              <SectionLabel>{page.eyebrow}</SectionLabel>
-            </motion.div>
-
-            <h1 className="script mt-7 max-w-4xl text-[clamp(2.4rem,7.6vw,5.6rem)] text-paper">
-              {[page.h1.lineOne, page.h1.lineTwo].map((line, i) => (
-                <motion.span
-                  key={line}
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.9, ease, delay: 0.08 + i * 0.16 }}
-                  className="block"
-                >
-                  {line}
-                </motion.span>
-              ))}
+        <section className="mx-auto grid max-w-wide items-center gap-12 px-6 pb-20 pt-28 md:grid-cols-12 md:px-10 md:pb-28 md:pt-36">
+          <div className="md:col-span-7">
+            <h1 className="display text-[clamp(2.4rem,5.2vw,4.9rem)]">
+              <span className="block">{page.h1.lineOne}</span>
+              <span className="block">{page.h1.lineTwo}</span>
             </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease, delay: 0.25 }}
-              className="mt-8 max-w-2xl text-lg font-light leading-relaxed text-muted md:text-xl"
-            >
+            <p className="mt-8 max-w-2xl text-lg font-normal leading-relaxed text-muted md:text-xl">
               {page.intro}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease, delay: 0.35 }}
-              className="mt-11 flex flex-col items-start gap-5 sm:flex-row sm:items-center"
-            >
+            <div className="mt-11 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-signal-deep px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.1em] text-paper transition-colors duration-300 hover:bg-signal active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-hi focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-signal-deep px-8 py-4 text-base font-semibold text-white transition-colors duration-300 hover:bg-signal active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-hi focus-visible:ring-offset-2 focus-visible:ring-offset-page"
               >
                 Start a project
                 <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
-              <p className="text-sm font-light text-faint">
+              <p className="text-sm font-normal text-faint">
                 From{" "}
-                <span className="font-medium text-paper">{page.priceFrom}</span>
-                <span className="mx-2 text-line">·</span>
-                Reply within a few hours
+                <span className="font-semibold text-ink">{page.priceFrom}</span>. Reply within a few hours
               </p>
-            </motion.div>
+            </div>
           </div>
+          {renders[page.slug] && (
+            <div className="relative aspect-[7/6] md:col-span-5">
+              <Image src={renders[page.slug]} alt="" fill priority sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" />
+            </div>
+          )}
         </section>
 
         {/* ── What gets built ────────────────────────────────── */}
         <section className="relative overflow-hidden border-y border-line bg-deep py-24 md:py-32">
-          <div className="relative mx-auto max-w-content px-6 md:px-10">
+          <div className="relative mx-auto max-w-wide px-6 md:px-10">
             <Reveal>
-              <SectionLabel>What gets built</SectionLabel>
-              <h2 className="script mt-6 max-w-2xl text-[clamp(1.9rem,4.8vw,3.4rem)] text-paper">
+              <h2 className="display max-w-3xl text-[clamp(1.9rem,4.8vw,3.4rem)] text-ink">
                 Everything below is part of the build, not an upsell.
               </h2>
             </Reveal>
@@ -94,10 +71,10 @@ export function ServicePage({ page }: { page: ServicePageData }) {
               {page.capabilities.map((c) => (
                 <RevealItem key={c.title} className="h-full">
                   <article className="group flex h-full flex-col border border-line bg-surface p-7 transition-colors duration-500 hover:border-signal">
-                    <h3 className="text-lg font-medium tracking-tight text-paper">
+                    <h3 className="text-lg font-medium tracking-tight text-ink">
                       {c.title}
                     </h3>
-                    <p className="mt-3 text-[15px] font-light leading-relaxed text-muted">
+                    <p className="mt-3 text-base font-normal leading-relaxed text-muted">
                       {c.body}
                     </p>
                   </article>
@@ -108,13 +85,13 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         </section>
 
         {/* ── Proof ──────────────────────────────────────────── */}
-        <section className="mx-auto max-w-content px-6 py-24 md:px-10 md:py-32">
+        <section className="mx-auto max-w-wide px-6 py-24 md:px-10 md:py-32">
           <Reveal>
-            <SectionLabel>Proof</SectionLabel>
+            <h2 className="display text-[clamp(1.9rem,4vw,3.2rem)]">Built and live</h2>
           </Reveal>
 
           <Reveal delay={0.05} className="mt-10">
-            <div className="overflow-hidden rounded-3xl border border-line bg-surface md:grid md:grid-cols-2">
+            <div className="overflow-hidden  border border-line bg-surface md:grid md:grid-cols-2">
               <div className="relative aspect-[16/11] md:aspect-auto">
                 <Image
                   src={page.proof.image}
@@ -123,16 +100,12 @@ export function ServicePage({ page }: { page: ServicePageData }) {
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <div
-                  aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"
-                />
               </div>
               <div className="flex flex-col justify-center gap-5 p-8 md:p-12">
-                <h2 className="text-2xl font-medium tracking-tight text-paper md:text-3xl">
+                <h3 className="text-2xl font-medium tracking-tight text-ink md:text-3xl">
                   {page.proof.project}
-                </h2>
-                <p className="text-[15px] font-light leading-relaxed text-muted">
+                </h3>
+                <p className="text-base font-normal leading-relaxed text-muted">
                   {page.proof.body}
                 </p>
                 {page.proof.href && (
@@ -140,7 +113,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
                     href={page.proof.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 self-start text-sm font-medium text-paper"
+                    className="group inline-flex items-center gap-2 self-start text-sm font-medium text-ink"
                   >
                     Visit the live site
                     <ArrowIcon className="h-4 w-4 text-signal transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -153,23 +126,22 @@ export function ServicePage({ page }: { page: ServicePageData }) {
 
         {/* ── Who it's for ───────────────────────────────────── */}
         <section className="border-y border-line bg-deep py-24 md:py-32">
-          <div className="mx-auto max-w-content px-6 md:px-10">
+          <div className="mx-auto max-w-wide px-6 md:px-10">
             <Reveal>
-              <SectionLabel>Who it&rsquo;s for</SectionLabel>
-              <h2 className="script mt-6 max-w-2xl text-[clamp(1.9rem,4.8vw,3.4rem)] text-paper">
+              <h2 className="display max-w-3xl text-[clamp(1.9rem,4.8vw,3.4rem)] text-ink">
                 If one of these is you, we should talk.
               </h2>
             </Reveal>
 
-            <RevealGroup className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+            <RevealGroup className="mt-12 grid gap-px overflow-hidden  border border-line bg-line sm:grid-cols-2">
               {page.useCases.map((u) => (
-                <RevealItem key={u}>
-                  <div className="flex h-full items-start gap-4 bg-ink px-7 py-6">
+                <RevealItem key={u} y={0}>
+                  <div className="flex h-full items-start gap-4 bg-page px-7 py-6">
                     <span
                       aria-hidden
                       className="mt-[0.65em] h-0.5 w-3 shrink-0 bg-signal"
                     />
-                    <p className="text-[15px] font-light leading-relaxed text-muted">
+                    <p className="text-base font-normal leading-relaxed text-muted">
                       {u}
                     </p>
                   </div>
@@ -180,19 +152,19 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         </section>
 
         {/* ── Questions ──────────────────────────────────────── */}
-        <section className="mx-auto max-w-content px-6 py-24 md:px-10 md:py-32">
+        <section className="mx-auto max-w-wide px-6 py-24 md:px-10 md:py-32">
           <Reveal>
-            <SectionLabel>Questions</SectionLabel>
+            <h2 className="display text-[clamp(1.9rem,4vw,3.2rem)]">Questions</h2>
           </Reveal>
 
-          <RevealGroup className="mt-12 flex flex-col gap-px overflow-hidden rounded-2xl border border-line bg-line">
+          <RevealGroup className="mt-12 flex flex-col gap-px overflow-hidden  border border-line bg-line">
             {page.faq.map((f) => (
-              <RevealItem key={f.q}>
-                <div className="bg-ink px-7 py-8 md:px-10">
-                  <h3 className="text-lg font-medium tracking-tight text-paper md:text-xl">
+              <RevealItem key={f.q} y={0}>
+                <div className="bg-page px-7 py-8 md:px-10">
+                  <h3 className="text-lg font-medium tracking-tight text-ink md:text-xl">
                     {f.q}
                   </h3>
-                  <p className="mt-4 max-w-3xl text-[15px] font-light leading-relaxed text-muted">
+                  <p className="mt-4 max-w-3xl text-base font-normal leading-relaxed text-muted">
                     {f.a}
                   </p>
                 </div>
@@ -201,7 +173,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
           </RevealGroup>
 
           <Reveal delay={0.05}>
-            <p className="mt-10 text-sm font-light text-faint">
+            <p className="mt-10 text-sm font-normal text-faint">
               {page.priceNote}
             </p>
           </Reveal>
@@ -209,12 +181,12 @@ export function ServicePage({ page }: { page: ServicePageData }) {
 
         {/* ── Close ──────────────────────────────────────────── */}
         <section className="relative overflow-hidden border-t border-line bg-deep px-6 py-24 md:px-10 md:py-32">
-          <div className="relative mx-auto max-w-content">
+          <div className="relative mx-auto max-w-wide">
             <Reveal>
-              <h2 className="script max-w-3xl text-[clamp(2.2rem,6vw,4.6rem)] text-paper">
+              <h2 className="display max-w-3xl text-[clamp(2.2rem,6vw,4.6rem)] text-ink">
                 Tell me what you&rsquo;re trying to build.
               </h2>
-              <p className="mt-6 max-w-xl text-lg font-light leading-relaxed text-muted">
+              <p className="mt-6 max-w-xl text-lg font-normal leading-relaxed text-muted">
                 A message with roughly what you need is enough to start. You get
                 a straight answer on scope, price and timeline, including when
                 the honest answer is that you don&rsquo;t need me.
@@ -224,23 +196,23 @@ export function ServicePage({ page }: { page: ServicePageData }) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-signal-deep px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.1em] text-paper transition-colors duration-300 hover:bg-signal active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-hi focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-signal-deep px-8 py-4 text-base font-semibold text-white transition-colors duration-300 hover:bg-signal active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-hi focus-visible:ring-offset-2 focus-visible:ring-offset-page"
                 >
                   Start a project
                   <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="rounded-full border border-line-hi px-7 py-4 text-[13px] font-medium text-muted transition-colors hover:border-paper hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper/60"
+                  className="rounded-full border border-line-hi px-7 py-4 text-[13px] font-medium text-muted transition-colors hover:border-ink hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
                 >
                   {profile.email}
                 </a>
               </div>
 
-              <p className="mt-14 text-sm font-light text-faint">
+              <p className="mt-14 text-sm font-normal text-faint">
                 <Link
                   href="/"
-                  className="text-muted underline decoration-line underline-offset-4 transition-colors hover:text-paper hover:decoration-signal"
+                  className="text-muted underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-signal"
                 >
                   See the rest of the work
                 </Link>

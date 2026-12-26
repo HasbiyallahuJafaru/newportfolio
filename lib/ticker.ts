@@ -1,9 +1,8 @@
 // One requestAnimationFrame loop for the whole page.
 //
-// Lenis, the hero globe and the WebGL gallery all need a frame callback, and
-// the order matters: the gallery reads element positions, so it has to run
-// after Lenis has moved the page for that frame or every plane trails the DOM
-// by one frame. Subscribers run in ascending priority.
+// Lenis and the town both need a frame callback, and the order matters: the
+// town follows the scroll position, so it has to run after Lenis has moved
+// the page for that frame. Subscribers run in ascending priority.
 
 type Tick = (time: number, delta: number) => void;
 
@@ -34,7 +33,3 @@ export function subscribe(fn: Tick, priority = 0) {
     }
   };
 }
-
-/** Scroll velocity in px per frame, written by SmoothScroll (or the native
- *  fallback) and read by the WebGL gallery. */
-export const scrollState = { velocity: 0 };

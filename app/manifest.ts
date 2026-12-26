@@ -9,10 +9,10 @@ export default function manifest(): MetadataRoute.Manifest {
       "Bespoke websites, web applications, and Telegram automation. Clean code. Purposeful design. Real results.",
     start_url: "/",
     display: "browser",
-    background_color: "#1a1816",
-    theme_color: "#1a1816",
+    background_color: "#dcebf4",
+    theme_color: "#dcebf4",
     icons: [
-      { src: "/icon.png", sizes: "512x512", type: "image/png" },
+      { src: "/icon.jpg", sizes: "512x512", type: "image/jpeg" },
       { src: "/apple-icon.png", sizes: "180x180", type: "image/png" },
     ],
   };

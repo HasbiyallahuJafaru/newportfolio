@@ -2,24 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-dm-sans: "DM Sans", system-ui, sans-serif;
-  --gutter: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  :root {
-    --gutter: 2.5rem;
-  }
-}
-
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 html {
   scroll-behavior: smooth;
+  scrollbar-color: #a9c0ce #eaf3f8;
 }
 
 /* Lenis takes over wheel scrolling when it is running; native smooth
@@ -35,10 +20,22 @@ html.lenis {
   overflow: hidden;
 }
 
-/* Headings balance across their lines instead of leaving one word stranded;
-   body copy avoids a single-word last line. */
-.display,
-.script,
+body {
+  background-color: #eaf3f8;
+  color: #14242e;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* clip, not hidden: hidden would make body a scroll container and break
+     the pinned stage. */
+  overflow-x: clip;
+}
+
+::selection {
+  background: #c9202d;
+  color: #fff;
+}
+
 h1,
 h2,
 h3 {
@@ -49,127 +46,60 @@ p {
   text-wrap: pretty;
 }
 
-body {
-  background-color: #0b0b0c;
-  color: #f4f3f1;
-  font-family: var(--font-dm-sans);
-  overflow-x: hidden;
+:focus-visible {
+  outline: 3px solid #14242e;
+  outline-offset: 3px;
+}
+.bg-ink :focus-visible,
+.bg-earth :focus-visible,
+.bg-signal-deep :focus-visible,
+.bg-telegram :focus-visible {
+  outline-color: #fff;
 }
 
-::selection {
-  background: #e4323f;
-  color: #f4f3f1;
+/* At dusk the nav sits on a dark sky until it gains its white bar. */
+.nav-clear {
+  transition: color 1s;
+}
+html:has(#top[data-dusk]) .nav-clear {
+  color: #fff;
 }
 
-::-webkit-scrollbar {
-  width: 9px;
-}
-::-webkit-scrollbar-track {
-  background: #08080a;
-}
-::-webkit-scrollbar-thumb {
-  background: #23232a;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #e4323f;
+/* Inside a building there is one way out, and it isn't the menu. */
+html[data-inside] .site-nav {
+  visibility: hidden;
 }
 
-/* ─────────────────────────────────────────────────────────────
-   Display type
-   ───────────────────────────────────────────────────────────── */
-.display {
-  font-family: var(--font-display), var(--font-dm-sans), sans-serif;
-  /* Light and slightly expanded, with the tracking opened up. Heavy
-     condensed caps read as a poster; the same face at 300 with air between
-     the letters reads as a masthead. */
-  font-weight: 300;
-  font-stretch: 105%;
-  letter-spacing: 0.04em;
-  line-height: 1.04;
-  text-transform: uppercase;
-}
-
-/* Small display uses (wordmarks, indices) need proportionally more air than
-   a 100px headline does, or the tracking disappears. */
-.display-sm {
-  letter-spacing: 0.2em;
-}
-
-/* Great Vibes. A connected script, so: never uppercased (the capitals do not
-   join and the word falls apart), tracking left at normal for the same
-   reason, and a tall leading because the swashes run well past the line box.
-   It also sets small for its point size, so it runs larger than the sans. */
-.script {
-  font-family: var(--font-script), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: 0;
-  /* The face occupies 1.252em (ascender 0.851 + descender 0.401), so any
-     leading under that collides line to line. */
-  line-height: 1.28;
-  text-transform: none;
-}
-
-/* ─────────────────────────────────────────────────────────────
-   Layout primitives
-   ───────────────────────────────────────────────────────────── */
-
-/* The page's structural hairline. A section that opens with one of
-   these reads as part of a grid rather than a floating block. */
-.rule {
-  border-top: 1px solid #23232a;
-}
-
-/* Edge fade for the capability strip. */
-.mask-fade-x {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 10%,
-    #000 90%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 10%,
-    #000 90%,
-    transparent
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────
-   Motion
-   ───────────────────────────────────────────────────────────── */
-
-/* Hairline that draws itself across a section heading on entry. It is
-   the page's only decorative animation, and it exists to mark where a
-   section begins as you arrive at it. */
-@keyframes rule-draw {
-  from {
-    transform: scaleX(0);
+@layer components {
+  /* Archivo set wide, like the lettering over a shop. */
+  .display {
+    font-weight: 680;
+    font-stretch: 114%;
+    letter-spacing: -0.032em;
+    line-height: 1.02;
   }
-  to {
-    transform: scaleX(1);
-  }
-}
 
-/* Testimonial progress line. */
-@keyframes progress {
-  from {
-    transform: scaleX(0);
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-6 py-3 text-base font-semibold leading-none transition-[background-color,color,transform] duration-200 active:scale-[0.97];
   }
-  to {
-    transform: scaleX(1);
+  @media (max-width: 359px) {
+    .btn {
+      @apply px-4 text-[15px];
+    }
   }
-}
+  .btn-red {
+    @apply bg-signal-deep text-white hover:bg-[#a81722];
+  }
+  .btn-ink {
+    @apply bg-ink text-white hover:bg-[#2b4352];
+  }
+  .btn-white {
+    @apply bg-white text-ink hover:bg-ink hover:text-white;
+  }
 
-/* The brand's dot matrix as plain CSS: the fallback under the WebGL signal
-   field, and a quiet texture where a canvas would be too much. */
-.dot-grid {
-  background-image: radial-gradient(rgba(228, 50, 63, 0.28) 1px, transparent 1.4px);
-  background-size: 14px 14px;
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
-  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  .link {
+    @apply underline decoration-line-hi underline-offset-4 transition-colors hover:decoration-ink;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -184,4 +114,20 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* Unvisited markers inside a room breathe, slowly. */
+@keyframes marker {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+.marker {
+  animation: marker 2.6s ease-in-out infinite;
 }

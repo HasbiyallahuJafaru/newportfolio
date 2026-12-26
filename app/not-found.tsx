@@ -9,14 +9,14 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[100dvh] flex-col items-center justify-center bg-ink px-6 text-center">
-      <p className="font-mono text-[10px] font-light uppercase tracking-[0.3em] text-signal-hi">
+    <main className="flex min-h-[100dvh] flex-col items-center justify-center bg-page px-6 text-center">
+      <p className="text-base font-semibold text-signal-hi">
         404
       </p>
-      <h1 className="script mt-6 text-[clamp(2.2rem,6.5vw,4rem)] text-paper">
+      <h1 className="display mt-6 text-[clamp(2.2rem,6.5vw,4rem)] text-ink">
         Page not found
       </h1>
-      <p className="mt-4 max-w-md text-base font-light leading-relaxed text-muted">
+      <p className="mt-4 max-w-md text-base font-normal leading-relaxed text-muted">
         The page you&rsquo;re looking for doesn&rsquo;t exist or has been moved.
         Here are some places you might want to go instead.
       </p>
@@ -25,7 +25,7 @@ export default function NotFound() {
         <li>
           <Link
             href="/"
-            className="rounded-full bg-signal-deep px-7 py-3.5 text-[13px] font-semibold uppercase tracking-[0.1em] text-paper transition-colors hover:bg-signal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-hi"
+            className="rounded-full bg-signal-deep px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-signal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal-hi"
           >
             Home
           </Link>
@@ -35,7 +35,7 @@ export default function NotFound() {
             <Link
               href={`/${item.href}`}
               scroll={true}
-              className="rounded-full border border-line-hi px-5 py-3.5 text-[13px] font-medium text-muted transition-colors hover:border-paper hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper/60"
+              className="rounded-full border border-line-hi px-5 py-3.5 text-[13px] font-medium text-muted transition-colors hover:border-ink hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
             >
               {item.label}
             </Link>
@@ -43,7 +43,7 @@ export default function NotFound() {
         ))}
       </ul>
 
-      <p className="mt-16 text-xs font-light text-faint">
+      <p className="mt-16 text-xs font-normal text-faint">
         &copy; {new Date().getFullYear()} {profile.name}
       </p>
     </main>

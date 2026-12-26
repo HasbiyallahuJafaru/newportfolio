@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  images: { formats: ["image/avif", "image/webp"] },
 
   // These live here rather than in netlify.toml so they survive the move to
   // Vercel — netlify.toml is ignored off Netlify, which would have dropped
