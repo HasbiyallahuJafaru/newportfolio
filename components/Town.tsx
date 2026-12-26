@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { hero, process, rooms, whatsappUrl, work } from "@/lib/content";
 import type { Town as TownHandle } from "./gl/townScene";
 import { ArrowIcon, ArrowRightIcon } from "./icons";
+import { Fold, FoldButton } from "./Fold";
 import { Inside } from "./Inside";
 import { lockScroll, scrollToY } from "./SmoothScroll";
 
@@ -45,7 +46,7 @@ function Corner({ on, live, from, to, children }: {
       className={`absolute inset-x-0 flex flex-col justify-end ${live && from ? "-top-[40svh]" : "top-0"} ${live && to ? "-bottom-[55svh]" : "bottom-0"}`}
     >
       <div
-        className={`sticky bottom-0 w-full bg-cream px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-7 text-ink transition-opacity duration-300 focus-within:opacity-100 md:px-10 md:pb-10 md:pt-9 stage:w-auto stage:max-w-[42vw] stage:self-start stage:pl-[max(2.5rem,calc((100vw-1440px)/2+2.5rem))] short:max-w-[46vw] short:py-5 short:pr-6 ${
+        className={`sticky bottom-0 w-full bg-cream px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3.5 text-ink transition-opacity duration-300 focus-within:opacity-100 md:px-10 md:pb-7 md:pt-6 stage:w-auto stage:pb-10 stage:pt-9 stage:max-w-[42vw] stage:self-start stage:pl-[max(2.5rem,calc((100vw-1440px)/2+2.5rem))] short:max-w-[46vw] short:py-5 short:pr-6 ${
           live && !on ? "pointer-events-none opacity-0" : "pointer-events-auto opacity-100"
         }`}
       >
@@ -56,6 +57,9 @@ function Corner({ on, live, from, to, children }: {
 }
 
 const title = "mt-2 font-soft text-[min(8.6vw,2.1rem)] leading-[1.1] tracking-[-0.02em] md:text-[clamp(2.5rem,3.9vw,3.75rem)] short:mt-1 short:text-[1.6rem]";
+// On a phone the card is a slim strip, so the street stays in view.
+const name = "font-soft text-[min(6.2vw,1.65rem)] leading-[1.15] tracking-[-0.02em] md:text-[2.1rem] stage:mt-2 stage:text-[clamp(2.5rem,3.9vw,3.75rem)] stage:leading-[1.1] short:mt-1 short:text-[1.6rem]";
+const label = "font-soft text-sm text-muted md:text-base short:text-base";
 const copy = "mt-4 font-soft text-[clamp(15px,4.35vw,17px)] leading-[1.6] md:mt-5 md:text-[19px] short:mt-2 short:text-[15px] short:leading-[1.45]";
 
 export function Town() {
@@ -72,6 +76,8 @@ export function Town() {
   const [room, setRoom] = useState<number | null>(null);
   const [arrived, setArrived] = useState(false);
   const [stuck, setStuck] = useState(false);
+  // Phones only: whether the description is unfolded. It folds away again at the next stop.
+  const [more, setMore] = useState(false);
   const busy = useRef(false);
   const inside = useRef<number | null>(null);
   const cameFrom = useRef<HTMLElement | null>(null);
@@ -220,6 +226,8 @@ export function Town() {
   }, [goTo, enter]);
 
   useEffect(() => town.current?.set({ dusk }), [dusk, mode]);
+  useEffect(() => setMore(false), [at]);
+  useEffect(() => town.current?.set({ lift: more }), [more, mode]);
 
   const touring = at >= 1;
   const light = dusk && mode === "live";
@@ -311,10 +319,17 @@ export function Town() {
                 {mode === "flat" && (
                   <Image src={item.image} alt={item.imageAlt} width={720} height={450} className="mb-6 w-full" />
                 )}
-                <p className="font-soft text-base text-muted">{item.category}</p>
-                <h3 className={title}>{item.title}</h3>
-                <p className={copy}>{item.body}</p>
-                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 md:mt-8 short:mt-3">
+                <div className="relative flex items-center justify-between gap-3">
+                  <div>
+                    <p className={label}>{item.category}</p>
+                    <h3 className={name}>{item.title}</h3>
+                  </div>
+                  {mode === "live" && <FoldButton open={more} label={`About ${item.title}`} onClick={() => setMore(!more)} />}
+                </div>
+                <Fold open={more || mode !== "live"}>
+                  <p className={`${copy} pb-1`}>{item.body}</p>
+                </Fold>
+                <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 stage:mt-8 short:mt-3">
                   {mode === "live" && (
                     <button type="button" onClick={() => void enter(i)} className="btn btn-red">
                       Step inside
@@ -358,16 +373,23 @@ export function Town() {
                 className="relative h-[110svh] stage:h-[112svh]"
               >
                 <Corner on={at === FIRST_STEP + i} live={mode === "live"} from={i > 0} to={i < process.steps.length - 1}>
-                  <p className="font-soft text-base text-muted">
-                    Step {i + 1} of {process.steps.length}
-                  </p>
-                  <h3 className={title}>{step.title}</h3>
-                  <p className={copy}>{step.body}</p>
-                  <p className="mt-5 text-base font-semibold short:mt-3 short:text-[15px]">
+                  <div className="relative flex items-center justify-between gap-3">
+                    <div>
+                      <p className={label}>
+                        Step {i + 1} of {process.steps.length}
+                      </p>
+                      <h3 className={name}>{step.title}</h3>
+                    </div>
+                    {mode === "live" && <FoldButton open={more} label={`About this step: ${step.title}`} onClick={() => setMore(!more)} />}
+                  </div>
+                  <Fold open={more || mode !== "live"}>
+                    <p className={`${copy} pb-1`}>{step.body}</p>
+                  </Fold>
+                  <p className="mt-2 text-[15px] font-semibold md:text-base stage:mt-5 short:mt-3 short:text-[15px]">
                     You get: <span className="font-normal">{step.gets}</span>
                   </p>
                   {i === process.steps.length - 1 && (
-                    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 short:mt-3">
+                    <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 stage:mt-6 short:mt-3">
                       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-red group">
                         Build on this plot
                         <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />

@@ -28,6 +28,9 @@ const TAN = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 /** Screens tall enough to scroll, as a multiple of their own height. */
 export const TALL: Record<number, number> = { 0: 4, 1: 4, 3: 4, 8: 4, 9: 4 };
 
+/** Height in pixels of the folded card along the bottom of a phone. */
+const STRIP = 140;
+
 /** Where each front door is, left or right of the middle of its building. */
 const DOOR = [0, -1.2, 0, 0, -0.95, 0, 0, 0, 0, -1.2, -1.2];
 
@@ -37,6 +40,8 @@ export type TownState = {
   /** How far the reader is through the current stop, 0..1. */
   local: number;
   dusk: boolean;
+  /** Phones: the card along the bottom is unfolded, so look a little lower. */
+  lift: boolean;
 };
 
 export type Town = {
@@ -388,7 +393,8 @@ export async function createTown(o: Options): Promise<Town> {
   canvas.addEventListener("wheel", wheel, { passive: false });
 
   // ── Input ────────────────────────────────────────────────────────
-  const state: TownState = { stop: 0, local: 0.5, dusk: false };
+  const state: TownState = { stop: 0, local: 0.5, dusk: false, lift: false };
+  let lifted = 0; // pixels, follows state.lift
   let spin = -0.35;
   let spinV = 0;
   let mood = 0;
@@ -495,7 +501,7 @@ export async function createTown(o: Options): Promise<Town> {
       ? pose(66 / aspect / 2 / TAN, 25, 0, new THREE.Vector3(0, 1.2, 0), 0.23, 0.04)
       : pose(homeH / 2 / TAN, narrow ? 27 : 25, 0, new THREE.Vector3(0, 1.2, 0), 0, narrow ? (H < 720 ? 0.3 : 0.2) : 0.19);
     const plotH = narrow ? Math.max(4.9 / aspect, 7) : Math.max(6.3, 4.6 / (aspect * 0.56));
-    const sx = narrow ? 0 : 0.17, sy = narrow ? -0.17 : 0.02;
+    const sx = narrow ? 0 : 0.17, sy = narrow ? -STRIP / 2 / H : 0.02;
     poses.plot = pose(plotH / 2 / TAN, 4.5, 0, new THREE.Vector3(0, 2.62, FRONT), sx, sy);
     poses.tall = pose((plotH * 1.22) / 2 / TAN, 4.5, 0, new THREE.Vector3(0, 3.2, FRONT), sx, sy);
     poses.build = pose((plotH * 1.12) / 2 / TAN, 13, narrow ? 0 : 14, new THREE.Vector3(0, 2.35, FRONT), sx, sy);
@@ -570,6 +576,7 @@ export async function createTown(o: Options): Promise<Town> {
       cover = Math.max(0, cover - dt / (o.reduceMotion ? 0.15 : 0.6));
       veil(smooth(cover));
     }
+    lifted = damp(lifted, state.lift && W < H ? 60 : 0, 6, dt);
     if (room) {
       if (!going) arrive = damp(arrive, 1, 3.2, dt);
       else if (going.out) arrive = damp(arrive, 0, 5, dt);
@@ -582,7 +589,7 @@ export async function createTown(o: Options): Promise<Town> {
       const aspect = W / H, short = H <= 500 && aspect > 1;
       camera.near = 0.1;
       room.frame(camera, aspect, gaze, o.reduceMotion ? 1 : arrive, t, o.reduceMotion);
-      camera.setViewOffset(W, H, aspect < 1 ? 0 : -(short ? 0.17 : 0.13) * W, aspect < 1 ? 0.17 * H : 0, W, H);
+      camera.setViewOffset(W, H, aspect < 1 ? 0 : -(short ? 0.17 : 0.13) * W, aspect < 1 ? STRIP / 2 + lifted : 0, W, H);
       camera.updateMatrixWorld();
       for (const p of pins) {
         if (!p.el) continue;
@@ -646,7 +653,7 @@ export async function createTown(o: Options): Promise<Town> {
     camera.near = going || cover > 0 ? 0.2 : 1;
     camera.updateProjectionMatrix();
     camera.lookAt(at);
-    camera.setViewOffset(W, H, -lerp(a.sx, b.sx, e) * W * off0, -lerp(a.sy, b.sy, e) * H * off0, W, H);
+    camera.setViewOffset(W, H, -lerp(a.sx, b.sx, e) * W * off0, (lifted * clamp(stop, 0, 1) - lerp(a.sy, b.sy, e) * H) * off0, W, H);
 
     // Light
     mood = damp(mood, state.dusk ? 1 : 0, 2.6, dt);
